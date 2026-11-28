@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small universe of handmade things</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f1;--ink:#1a1a1a;--red:#d63a2f;--yellow:#ecc628;--mute:#8a8780;--black:#0b0b0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;
+ background-image:radial-gradient(#d9d6d0 1px,transparent 1px);background-size:28px 28px}
+.mono{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.hand{font-family:'Caveat',cursive}
+.serif{font-family:'Fraunces',serif}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:40px 20px;
+ background:radial-gradient(circle at 50% 35%,rgba(214,58,47,.08),transparent 45%),var(--bg)}
+#landing .top{position:absolute;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;color:#666}
+.badge{position:relative;width:210px;height:210px;margin-bottom:28px}
+.badge svg.ring{position:absolute;inset:0;animation:spin 30s linear infinite}
+.badge .me{position:absolute;inset:40px;border-radius:50%;background:#f7f6f3;display:grid;place-items:center;
+ box-shadow:0 10px 30px rgba(0,0,0,.12),inset 0 0 0 1px #fff;font:italic 500 52px 'Fraunces',serif;transform:rotate(0)}
+.badge .me img{width:85%;height:85%;object-fit:contain;display:block}
+.badge .me span{display:inline-block;transform:rotate(12deg)}
+.chip{position:absolute;font:700 9px 'Space Mono',monospace;letter-spacing:.12em;padding:5px 9px;border-radius:99px}
+.chip.draw{top:12px;left:-4px;background:#e9e7e2;color:#888}
+.chip.code{top:34px;right:-10px;background:#1a1a1a;color:var(--yellow)}
+.chip.make{bottom:-6px;left:10px;background:var(--red);color:#fff}
+#landing h1{font:400 36px/1.08 'Fraunces',serif;margin-bottom:14px}
+#landing h1 em{color:var(--red);font-style:italic}
+#landing p.sub{max-width:300px;font-size:13px;line-height:1.5;color:#777;margin-bottom:28px}
+.btn{display:inline-flex;gap:10px;align-items:center;background:#1a1a1a;color:#fff;border:0;border-radius:99px;padding:14px 24px;cursor:pointer;font:700 11px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#landing .hand{font-size:24px;margin-top:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;padding:14px max(24px,calc(50% - 460px));
+ background:rgba(246,244,241,.78);backdrop-filter:blur(10px)}
+nav a{margin-left:22px;color:#444}
+nav a:first-child{margin:0}
+nav a:hover{color:var(--red)}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.head p{max-width:210px;font-size:12px;line-height:1.5;color:#777}
+.eyebrow{display:block;margin-bottom:12px}
+section{padding:90px 0}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+#hero .big{font-size:clamp(64px,10vw,112px);line-height:1;letter-spacing:-.03em}
+#hero .big .l{font-weight:300}
+#hero .big b{font-weight:700;display:block;min-height:1.05em}
+#role::after{content:'';display:inline-block;width:.05em;height:.8em;background:var(--red);margin-left:.08em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hero .wrap{max-width:none;margin:0;padding:0 24px}
+#hero{position:relative}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:8px 24px 18px}
+#dock .hand{font-size:22px;color:#333;margin-bottom:6px}
+#dock .rule{display:flex;justify-content:space-between;margin:0 -24px;padding:10px 24px 0;border-top:1px solid #cfcbc3;color:#8a8780}
+
+.grid3{columns:3;column-gap:16px}
+.card{position:relative;overflow:hidden;margin-bottom:16px;border:1px solid #e2dfd8;break-inside:avoid;background:#fff;cursor:zoom-in}
+.card svg{display:block;width:100%;height:100%}
+.card .cap{position:absolute;left:10px;bottom:9px;font:700 8px 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:#1a1a1a}
+.card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+
+.lightbox{display:none;position:fixed;inset:0;z-index:1000;padding:50px 24px 60px;background:rgba(10,10,10,.92);align-items:center;justify-content:center}
+.lightbox.active{display:flex}
+.lightbox img{max-width:92vw;max-height:85vh;width:auto;height:auto;object-fit:contain}
+.lightbox-close{position:absolute;top:18px;right:24px;border:0;background:none;color:#fff;font-size:38px;cursor:pointer}
+.lightbox-caption{position:absolute;bottom:18px;color:#fff;text-align:center;font-size:13px}
+
+#video{background:var(--black);color:#fff}
+#video h2,#unf h2{font:400 clamp(44px,7vw,64px)/1 'Archivo Black',sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+#video .eyebrow,#unf .eyebrow{color:var(--yellow)}
+#video .head p{color:#999}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vid .thumb{position:relative;aspect-ratio:16/10;overflow:hidden}
+.vid .thumb svg{width:100%;height:100%;display:block}
+.vid .thumb video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.play{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(20,20,20,.7);display:grid;place-items:center;transition:transform .2s}
+.play::after{content:"";border-left:12px solid #fff;border-block:7px solid transparent;margin-left:3px}
+.vid:hover .play{transform:scale(1.12)}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);padding:2px 6px;font:700 9px 'Space Mono'}
+.vid .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:12px;font-weight:700}
+.vid .meta span{font:400 8px 'Space Mono';letter-spacing:.18em;text-transform:uppercase;color:#888}
+
+#web h2{font:400 clamp(40px,6vw,58px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.web-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.web-project{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #e2dfd8;overflow:hidden}
+.web-art{min-height:280px;padding:26px;background:var(--black);color:var(--yellow);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.web-art::after{content:'</>';position:absolute;right:12px;bottom:30px;font:700 clamp(90px,15vw,150px) 'Space Mono',monospace;color:rgba(255,255,255,.06)}
+.web-art-top,.web-art-bottom{display:flex;justify-content:space-between;font:400 9px 'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase}
+.web-art-title{position:relative;z-index:1;font:400 clamp(30px,5vw,48px)/1.05 'Fraunces',serif;color:#fff;max-width:350px}
+.web-art-title em{color:var(--yellow);font-style:italic}
+.web-info{padding:30px;display:flex;flex-direction:column;justify-content:center}
+.web-kicker{font:700 9px 'Space Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.web-info h3{font:400 30px/1.1 'Fraunces',serif;margin-bottom:14px}
+.web-info p{font-size:13px;line-height:1.7;color:#777;max-width:360px;margin-bottom:20px}
+.web-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.web-tags span{padding:6px 10px;border:1px solid #e2dfd8;border-radius:99px;font:400 9px 'Space Mono',monospace;color:#666}
+.web-actions{display:flex;flex-wrap:wrap;gap:10px}
+.web-actions a{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;background:var(--black);color:#fff;font:700 9px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.web-actions a:hover{background:var(--red);transform:translateY(-2px)}
+.web-actions a.secondary{background:transparent;border:1px solid #d4d0c8;color:var(--ink)}
+.web-actions a.secondary:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+@media(max-width:720px){.web-project{grid-template-columns:1fr}.web-art{min-height:230px}.web-info{padding:22px}}
+
+#graphic h2{font:400 clamp(40px,6vw,58px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.row{display:grid;grid-template-columns:40px 72px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-top:1px dashed #d4d0c8;cursor:pointer}
+.row:last-child{border-bottom:1px dashed #d4d0c8}
+.row .n,.row .y{color:#8a8780}
+.row .t{display:block;font:400 22px 'Fraunces',serif;transition:color .2s}
+.row:hover .t{color:var(--red)}
+.row .th{height:48px;overflow:hidden}
+.row .th svg{width:100%;height:100%}
+.row .th img{width:100%;height:100%;display:block;object-fit:cover}
+.row small{display:block;margin-top:5px;color:#8a8780}
+
+#awards h2{font:400 clamp(40px,6vw,58px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{display:flex;flex-direction:column;gap:6px;padding:18px;background:#fff;border:1px solid #e2dfd8;min-height:170px;position:relative;transition:transform .2s,border-color .2s}
+.cert:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cert .ic{width:34px;height:42px;background:var(--red);color:#fff;font:700 9px/42px 'Space Mono';text-align:center;letter-spacing:.08em;margin-bottom:8px;clip-path:polygon(0 0,70% 0,100% 25%,100% 100%,0 100%)}
+.cert .mono{color:#8a8780}
+.cert .open{margin-top:auto;padding-top:10px;font:700 9px 'Space Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cert .rm{position:absolute;top:8px;right:10px;border:0;background:none;cursor:pointer;font-size:16px;color:#aaa}
+.cert .rm:hover{color:var(--red)}
+.cert.add{border:1.5px dashed #bdb9b0;background:transparent;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#777}
+.cert.add:hover{border-color:var(--red);color:var(--red)}
+.cert.add b{font:300 38px/1 'Space Grotesk'}
+.cert.add input{display:none}
+.hint{margin-top:14px;color:#8a8780;font-size:11px}
+
+#contact h2{font:400 clamp(40px,6vw,58px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.crow{display:grid;grid-template-columns:40px 110px 1fr auto;gap:18px;align-items:center;padding:22px 0;border-top:1px dashed #d4d0c8;transition:padding .25s}
+.crow:last-child{border-bottom:1px dashed #d4d0c8}
+.crow .n,.crow .lbl{color:#8a8780}
+.crow .v{font:400 clamp(18px,3vw,26px)/1.2 'Fraunces',serif;word-break:break-word;transition:color .2s}
+.crow .go{font-size:20px;transition:transform .2s}
+.crow:hover{padding-left:10px}
+.crow:hover .v{color:var(--red)}
+.crow:hover .go{transform:translate(3px,-3px);color:var(--red)}
+@media(max-width:720px){.crow{grid-template-columns:28px 1fr auto}.crow .lbl{display:none}}
+
+.hazard{height:12px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 10px,#0b0b0b 10px 20px)}
+#unf{background:var(--black);color:#fff;padding:70px 0 40px}
+#unf h2{color:var(--yellow);font-size:clamp(46px,7.5vw,70px);line-height:.95}
+#unf .head{align-items:center}
+.stamp{border:1px solid var(--yellow);padding:10px 16px;color:var(--yellow);display:flex;gap:10px;align-items:center;font:700 8px/1.5 'Space Mono';letter-spacing:.16em;text-transform:uppercase}
+.marq{border-block:1px solid var(--yellow);color:var(--yellow);overflow:hidden;white-space:nowrap;padding:9px 0;margin-bottom:26px}
+.marq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ucard{border:1px solid #555;background:#141414}
+.ucard .im{position:relative;aspect-ratio:3/2;overflow:hidden;filter:grayscale(1)}
+.ucard svg,.ucard img{width:100%;height:100%;display:block;filter:blur(6px);transform:scale(1.12);transition:filter .45s,transform .45s}
+.ucard:hover svg,.ucard:hover img{filter:blur(1.5px);transform:scale(1.04)}
+.ucard .im .cap{position:absolute;left:8px;bottom:6px;font:700 7px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;color:#111}
+.wip{position:absolute;top:8px;left:8px;border:1px solid var(--yellow);color:var(--yellow);background:rgba(0,0,0,.5);font:700 7px 'Space Mono';padding:2px 5px;transform:rotate(-6deg)}
+.ucard .tx{padding:10px 12px 12px;border-top:1px solid #444}
+.ucard .tx .mono{font-size:8px;color:#ddd}
+.ucard .tx .hand{display:block;color:var(--yellow);font-size:14px;margin-top:3px}
+.closer{text-align:center;color:#aaa;margin:44px 0 10px;font-size:20px}
+footer{display:flex;justify-content:space-between;padding:20px max(24px,calc(50% - 460px));color:#777;background:var(--bg)}
+
+@media(max-width:720px){.grid3{columns:2}.vgrid,.ugrid,.agrid{grid-template-columns:1fr}.head{flex-direction:column;align-items:flex-start}.row{grid-template-columns:28px 56px 1fr}.row .y{display:none}nav a{margin-left:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="landing">
+  <div class="top mono"><span>Est. 2025</span><span>A creative universe</span></div>
+  <div class="badge">
+    <svg class="ring" viewBox="0 0 210 210"><defs><path id="c" d="M105,105 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+      <circle cx="105" cy="105" r="88" fill="none" stroke="#ddd" stroke-dasharray="2 4"/>
+      <text font-family="Space Mono" font-size="10" letter-spacing="3.4" fill="#888"><textPath href="#c">PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO •</textPath></text></svg>
+    <div class="me"><img src="LOFO.png" alt="My Logo"></div>
+    <span class="chip draw">DRAW</span><span class="chip code">CODE</span><span class="chip make">MAKE</span>
+  </div>
+  <h1>A small universe of<br><em>Creativity</em></h1>
+  <p class="sub">someone who enjoys making things and figuring out how they work. I move between drawing, visual design, video, and little creative experiments — always curious, always learning.</p>
+  <button class="btn" id="enter">Give it a look <span>→</span></button>
+</main>
+
+<div id="site" class="hidden">
+<nav class="mono"><a href="#" id="home">← Home</a>
+  <div>
+    <a href="#drawing">Drawing</a>
+    <a href="#video">Video</a>
+    <a href="#web">Web Development</a>
+    <a href="#graphic">Graphic Design</a>
+    <a href="#awards">Achievements</a>
+    <a href="#unf">Unfinished</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="wrap">
+    <div class="big"><span class="l">I am a</span><b id="role">Programmer</b></div>
+  </div>
+  <div id="dock"><div class="hand">Brave hands, curious mind</div>
+    <div class="rule mono"><span>Seven rooms of obsession</span><span>Keep scrolling</span></div></div>
+</header>
+
+<section id="drawing"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono" style="color:var(--red)">01 — Sketchbook</span><h2 class="serif" style="font-weight:400;font-size:clamp(40px,6vw,56px)">Drawing</h2></div>
+  <p>Pencil dust, ink stains and happy accidents — the oldest habit of all.</p></div>
+  <div class="grid3" id="g-draw"></div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono">02 — Moving pictures</span><h2>Video</h2></div>
+  <p>Frames, rhythm and sound — stories told one cut at a time.</p></div>
+  <div class="vgrid" id="g-vid"></div>
+</div></section>
+
+<section id="web"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono" style="color:var(--red)">03 — Building things on the web</span><h2>Web Development</h2></div>
+  <p>Little ideas turned into websites — experiments, code and things made just for fun.</p></div>
+  <div class="web-grid" id="g-web"></div>
+</div></section>
+
+<section id="graphic"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono" style="color:var(--red)">04 — Ink on everything</span><h2>Graphic Design</h2></div>
+  <p>Posters, identities and layouts — grid-obsessed but not grid-imprisoned.</p></div>
+  <div id="g-gfx"></div>
+</div></section>
+
+<section id="awards"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono" style="color:var(--red)">05 — Proof of work</span><h2>Achievements<br>&amp; Certificates</h2></div>
+  <p>Awards, courses and certificates — open any card to read the PDF.</p></div>
+  <div class="agrid" id="g-awards"></div>
+  <p class="hint mono" style="letter-spacing:.08em;text-transform:none">PDFs added with the button stay until you refresh the page. To keep them permanently, put the files in a <b>certs/</b> folder and list them in the <b>CERTS</b> array in the code.</p>
+</div></section>
+
+<div class="hazard"></div>
+<section id="unf"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono">06 — Restricted creative zone</span><h2>Don’t<br>Touch</h2></div>
+  <div class="stamp"><span>✋</span><span>Unfinished works<br>Keep out (or don’t)</span></div></div>
+  <div class="marq mono"><div id="mq"></div></div>
+  <div class="ugrid" id="g-unf"></div>
+  <p class="closer hand">everything here is one brave decision away from being finished.</p>
+</div></section>
+<div class="hazard"></div>
+
+<section id="contact"><div class="wrap">
+  <div class="head"><div><span class="eyebrow mono" style="color:var(--red)">07 — Say hello</span><h2>Contact</h2></div>
+  <p>Got an idea, a project or just want to talk? Reach out — I’d love to hear from you.</p></div>
+  <div id="g-contact"></div>
+</div></section>
+
+<footer class="mono"><span class="hand" style="font-size:14px;letter-spacing:0;text-transform:none">made by hand, with help</span><span>© 2025 — A small creative universe</span></footer>
+</div>
+
+<script>
+const P=['#ecc628','#d63a2f','#d8d6c4','#efeee6','#1f4e5f','#1e1b14','#b0267f'];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function art(bg,{w=300,h=200}={}){
+  let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice"><rect width="${w}" height="${h}" fill="${bg}"/>`;
+  for(let i=0;i<5;i++){
+    const c=P[Math.floor(rnd()*P.length)],x=rnd()*w,y=rnd()*h,k=rnd();
+    if(k<.35)s+=`<circle cx="${x}" cy="${y}" r="${14+rnd()*40}" fill="${c}" opacity=".9"/>`;
+    else if(k<.7)s+=`<rect x="${x-30}" y="${y-20}" width="${30+rnd()*50}" height="${25+rnd()*40}" fill="${c}" transform="rotate(${rnd()*40-20} ${x} ${y})" opacity=".9"/>`;
+    else s+=`<path d="M${x-30},${y+20} Q${x},${y-35} ${x+30},${y+20}" fill="none" stroke="${c==bg?'#1a1a1a':c}" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return s+'</svg>';
+}
+const $=id=>document.getElementById(id);
+
+const Arts = [
+  ['Morning sun', 'Untitled580_20210918213209.jpg', 380],
+  ['Self portrait', 'Untitled638_20220116234138.jpg', 250],
+  ['sunshine', 'Untitled656_20220228145750.jpg', 500],
+  ['mirror', 'UNtitle.jpg', 300],
+  ['white flower', 'un12 (1).jpg', 300],
+  ['Anatomy of a machine', 'un12 (2).jpg', 300],
+  ['Anatomy of a machine', 'un12 (3).jpg', 300],
+  ['Anatomy of a machine', 'un12 (4).jpg', 300],
+  ['Anatomy of a machine', 'un12 (5).jpg', 300],
+];
+Arts.forEach(([t, file, h]) =>
+  $('g-draw').insertAdjacentHTML('beforeend',
+    `<div class="card" style="aspect-ratio:300/${h}">
+      <img src="images/${file}" alt="${t}">
+      <span class="cap">${t}</span>
+    </div>`
+  )
+);
+
+const lightbox = document.createElement('div');
+lightbox.className = 'lightbox';
+lightbox.innerHTML = `
+  <button class="lightbox-close" type="button">×</button>
+  <img class="lightbox-image" alt="">
+  <p class="lightbox-caption"></p>
+`;
+document.body.append(lightbox);
+const lightboxImage = lightbox.querySelector('.lightbox-image');
+const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+function closeLightbox(){ lightbox.classList.remove('active'); }
+$('g-draw').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if(!card) return;
+  const img = card.querySelector('img');
+  if(!img) return;
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt;
+  lightboxCaption.textContent = img.alt;
+  lightbox.classList.add('active');
+});
+lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+const videos = [
+  ['TADC','1.mp4','Video editing'],
+  ['Color wheel','2.mp4','Video editing'],
+  ['galaxy- eye','3.mp4','Video editing'],
+  ['Racing car','4.mp4','Video editing'],
+  ['The Excuse','5.mp4','Video editing']
+];
+videos.forEach(([t,file,c]) =>
+  $('g-vid').insertAdjacentHTML('beforeend',
+    `<div class="vid">
+      <div class="thumb">
+        <video src="video/${file}" controls preload="metadata" playsinline></video>
+      </div>
+      <div class="meta">${t}<span>${c}</span></div>
+    </div>`
+  )
+);
+
+const webProjects = [
+  {
+    title:'A Little Prank',
+    type:'Personal Web Experiment',
+    year:'2026',
+    description:'A small prank website I made for my friends — a playful little experiment built out of curiosity.',
+    tech:['HTML','CSS','JavaScript'],
+    demo:'https://coda-735.github.io/',
+    github:'https://github.com/Coda-735/coda-735.github.io/blob/main/index.html'
+  }
+];
+webProjects.forEach((p,i) => {
+  const demoButton = p.demo
+    ? `<a href="${p.demo}" target="_blank" rel="noopener">Live Demo ↗</a>` : '';
+  const githubButton = p.github
+    ? `<a class="secondary" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>` : '';
+  $('g-web').insertAdjacentHTML('beforeend', `
+    <article class="web-project">
+      <div class="web-art">
+        <div class="web-art-top"><span>WEB EXPERIMENT / 0${i+1}</span><span>${p.year}</span></div>
+        <div class="web-art-title">A small idea.<br><em>Made interactive.</em></div>
+        <div class="web-art-bottom"><span>${p.tech.join(' / ')}</span><span>Personal Project</span></div>
+      </div>
+      <div class="web-info">
+        <span class="web-kicker">${p.type} · ${p.year}</span>
+        <h3>${p.title}</h3>
+        <p>${p.description}</p>
+        <div class="web-tags">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
+        <div class="web-actions">${demoButton}${githubButton}</div>
+      </div>
+    </article>`);
+});
+
+const graphics = [
+  ['Dozon s','Branding','2026','1.png'],
+  ['Dozon s','Visual Design','2026','2.png'],
+  ['Dozon s','Graphic Design','2026','3.png']
+];
+graphics.forEach(([t,tags,y,file],i) =>
+  $('g-gfx').insertAdjacentHTML('beforeend',
+    `<a class="row" href="graphic/${file}" target="_blank" rel="noopener">
+      <span class="n mono">0${i+1}</span>
+      <div class="th"><img src="graphic/${file}" alt="${t}"></div>
+      <div><span class="t">${t}</span><small class="mono">${tags}</small></div>
+      <span class="y mono">${y}</span>
+    </a>`
+  )
+);
+
+const CERTS=[
+  {title:'Bulid with ai',by:'Google',year:'2025',file:'Bulid with ai - Certificate.pdf'},
+  {title:'Digital_Awareness',by:'Cisco',year:'2025',file:'Digital_Awareness_certificate cicso.pdf'},
+  {title:'Forward Mackinsey program',by:'Forward Mackinsey',year:'2026',file:'Forward Mackinsey.pdf'},
+  {title:'Digital_Awareness',by:'Leaders Foundation for Administrative Sciences and Development',year:'2025',file:'Digital_Awareness_certificate.pdf'}
+];
+const aw=$('g-awards');
+function certCard(c,removable){
+  const d=document.createElement('a');d.className='cert';d.href=c.file;d.target='_blank';d.rel='noopener';
+  d.innerHTML=`<div class="ic">PDF</div><span class="t"></span><span class="mono">${c.by||''}${c.by&&c.year?' · ':''}${c.year||''}</span><span class="open">Open PDF →</span>`;
+  d.querySelector('.t').textContent=c.title;
+  if(removable){const x=document.createElement('button');x.className='rm';x.textContent='×';x.title='Remove';
+    x.onclick=e=>{e.preventDefault();e.stopPropagation();URL.revokeObjectURL(c.file);d.remove()};d.append(x)}
+  return d;
+}
+const addBtn=document.createElement('label');addBtn.className='cert add';
+addBtn.innerHTML='<div><b>+</b><div class="mono" style="margin-top:8px">Add PDF</div></div><input type="file" accept="application/pdf" multiple>';
+addBtn.querySelector('input').onchange=e=>{
+  [...e.target.files].forEach(f=>{
+    if(f.type!=='application/pdf')return;
+    aw.insertBefore(certCard({title:f.name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' '),by:'Added by you',year:new Date().getFullYear(),file:URL.createObjectURL(f)},true),addBtn);
+  });e.target.value='';
+};
+CERTS.forEach(c=>aw.append(certCard(c)));
+
+const CONTACT={
+  email:'hafsahany2025@gmail.com',
+  phone:'+201014210163',
+  linkedin:'https://www.linkedin.com/in/hafsa-hany-9275a9382/'
+};
+[['Email',CONTACT.email,'mailto:'+CONTACT.email],
+ ['Phone',CONTACT.phone,'tel:'+CONTACT.phone.replace(/[^\d+]/g,'')],
+ ['LinkedIn',CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/,''),CONTACT.linkedin]]
+ .forEach(([l,v,href],i)=>$('g-contact').insertAdjacentHTML('beforeend',
+  `<a class="crow" href="${href}"${l==='LinkedIn'?' target="_blank" rel="noopener"':''}><span class="n mono">0${i+1}</span><span class="lbl mono">${l}</span><span class="v">${v}</span><span class="go">↗</span></a>`));
+
+[['Risograph zine, vol. 9','half printed, half dreamed'],['Generative seed garden','the plants keep dying'],['Kinetic type experiment','letters escaped the canvas'],
+ ['Cardboard synthesizer','it hums, only at night'],['Infinite scroll, physically','a paper prototype'],['Untitled # 47','refused to be named']]
+ .forEach(([t,n],i)=>$('g-unf').insertAdjacentHTML('beforeend',`<div class="ucard"><div class="im">${art(P[i%P.length])}${i>2?'<span class="wip">WIP</span>':''}<span class="cap">${t}</span></div><div class="tx"><span class="mono">0${i+1} — ${t}</span><span class="hand">${n}</span></div></div>`));
+$('mq').innerHTML=('Only / May bite / Work in progress / Do not touch / '.repeat(6)).replace(/\//g,'/&nbsp;&nbsp;');
+
+const roles=['Programmer','Editor','Designer','Artist'];
+const roleEl=$('role'),sleep=ms=>new Promise(o=>setTimeout(o,ms));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(async()=>{
+  let r=0;
+  while(true){
+    const w=roles[r];
+    await sleep(1800);
+    for(let i=w.length-1;i>=0;i--){roleEl.textContent=w.slice(0,i);await sleep(60)}
+    r=(r+1)%roles.length;const n=roles[r];
+    await sleep(250);
+    for(let i=1;i<=n.length;i++){roleEl.textContent=n.slice(0,i);await sleep(90)}
+  }
+})();
+
+$('enter').onclick=()=>{$('landing').classList.add('hidden');$('site').classList.remove('hidden');scrollTo(0,0)};
+$('home').onclick=e=>{e.preventDefault();$('site').classList.add('hidden');$('landing').classList.remove('hidden');scrollTo(0,0)};
+</script>
+</body>
+</html>
