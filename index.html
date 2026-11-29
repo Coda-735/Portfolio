@@ -276,15 +276,16 @@ function art(bg,{w=300,h=200}={}){
 const $=id=>document.getElementById(id);
 
 const Arts = [
-  ['Morning sun', 'Untitled580_20210918213209.jpg', 380],
-  ['Self portrait', 'Untitled638_20220116234138.jpg', 250],
-  ['sunshine', 'Untitled656_20220228145750.jpg', 500],
-  ['mirror', 'UNtitle.jpg', 300],
-  ['white flower', 'un12 (1).jpg', 300],
-  ['Anatomy of a machine', 'un12 (2).jpg', 300],
-  ['Anatomy of a machine', 'un12 (3).jpg', 300],
-  ['Anatomy of a machine', 'un12 (4).jpg', 300],
-  ['Anatomy of a machine', 'un12 (5).jpg', 300],
+  [' ', 'Untitled580_20210918213209.jpg', 380],
+  [' ', 'Untitled638_20220116234138.jpg', 250],
+  [' ', 'Untitled656_20220228145750.jpg', 500],
+  [' ', 'UNtitle.jpg', 300],
+  [' ', 'un12 (1).jpg', 300],
+  [' ', 'un12 (2).jpg', 300],
+  [' ', 'un12 (3).jpg', 300],
+  [' ', 'un12 (4).jpg', 300],
+  [' ', 'un12 (5).jpg', 300],
+  [' ', 'photo_2026-07-12_00-21-35.jpg', 300],
 ];
 Arts.forEach(([t, file, h]) =>
   $('g-draw').insertAdjacentHTML('beforeend',
